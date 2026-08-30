@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dexx File Manager</title>
+  <meta name="description" content="Dexx File Manager — a modern, self-hosted web file manager." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- ===== Top bar ===== -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none">
+            <defs>
+              <linearGradient id="lg" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#7C3AED"/>
+                <stop offset="0.55" stop-color="#6366F1"/>
+                <stop offset="1" stop-color="#22D3EE"/>
+              </linearGradient>
+            </defs>
+            <path d="M24 2.5 42 12.9v22.2L24 45.5 6 35.1V12.9L24 2.5Z" fill="url(#lg)"/>
+            <path d="M24 9 36 15.9v16.2L24 39 12 32.1V15.9L24 9Z" fill="rgba(255,255,255,.14)"/>
+            <text x="24" y="31" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="19" fill="#ffffff">D</text>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">Dexx <em>File Manager</em></span>
+          <span class="brand-tag">Your files, beautifully managed</span>
+        </div>
+      </div>
+
+      <div class="search-wrap">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M21 21l-4.35-4.35M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16Z"/></svg>
+        <input id="searchInput" type="text" placeholder="Search files and folders…" autocomplete="off" spellcheck="false" />
+        <kbd class="search-shortcut">/</kbd>
+        <div id="searchResults" class="search-results hidden"></div>
+      </div>
+
+      <div class="top-actions">
+        <button id="themeToggle" class="icon-btn" title="Toggle theme" aria-label="Toggle theme"></button>
+        <button id="btnNew" class="btn btn-primary">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+          <span>New</span>
+          <svg class="icon caret" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <button id="btnUpload" class="btn btn-ghost">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M12 16V4m0 0 4 4m-4-4-4 4M4 20h16"/></svg>
+          <span>Upload</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <!-- ===== Sidebar ===== -->
+      <aside class="sidebar">
+        <nav class="side-nav">
+          <div class="side-section">
+            <span class="side-label">Quick access</span>
+            <button class="side-item" data-nav="/">
+              <svg class="icon" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v9a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1v-9Z"/></svg>
+              <span>Home</span>
+            </button>
+            <button class="side-item" data-nav="/Documents">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Zm0 0v5h5"/></svg>
+              <span>Documents</span>
+            </button>
+            <button class="side-item" data-nav="/Pictures">
+              <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-4.5-4.5L8 20"/></svg>
+              <span>Pictures</span>
+            </button>
+            <button class="side-item" data-nav="/Music">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M9 18V6l11-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="15" r="2.5"/></svg>
+              <span>Music</span>
+            </button>
+            <button class="side-item" data-nav="/Videos">
+              <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3V9Z"/></svg>
+              <span>Videos</span>
+            </button>
+            <button class="side-item" data-nav="/Downloads">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M12 4v11m0 0 4-4m-4 4-4-4M4 20h16"/></svg>
+              <span>Downloads</span>
+            </button>
+          </div>
+        </nav>
+
+        <div class="storage-card">
+          <div class="storage-head">
+            <span class="storage-title">Storage</span>
+            <span id="storagePct" class="storage-pct">—</span>
+          </div>
+          <div class="storage-bar"><div id="storageBarFill" class="storage-fill" style="width:0%"></div></div>
+          <div id="storageMeta" class="storage-meta">Loading…</div>
+        </div>
+
+        <div class="side-footer">
+          <div class="side-item muted">
+            <span class="dot"></span>
+            <span>Dexx v1.0.0</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- ===== Main ===== -->
+      <main class="main">
+        <!-- Path / toolbar -->
+        <div class="toolbar">
+          <div class="toolbar-left">
+            <button id="btnBack" class="icon-btn" title="Back" aria-label="Back">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></svg>
+            </button>
+            <button id="btnForward" class="icon-btn" title="Forward" aria-label="Forward">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg>
+            </button>
+            <button id="btnUp" class="icon-btn" title="Up one level" aria-label="Up">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M12 19V5m0 0-6 6m6-6 6 6"/></svg>
+            </button>
+
+            <div id="breadcrumbs" class="breadcrumbs"></div>
+          </div>
+
+          <div class="toolbar-right">
+            <div class="sort-wrap">
+              <select id="sortSelect" class="select" title="Sort by">
+                <option value="name-asc">Name A→Z</option>
+                <option value="name-desc">Name Z→A</option>
+                <option value="mtime-desc">Newest first</option>
+                <option value="mtime-asc">Oldest first</option>
+                <option value="size-desc">Largest first</option>
+                <option value="size-asc">Smallest first</option>
+                <option value="type-asc">Type</option>
+              </select>
+            </div>
+            <div class="view-toggle">
+              <button id="viewGrid" class="icon-btn active" title="Grid view" aria-label="Grid view">
+                <svg class="icon" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>
+              </button>
+              <button id="viewList" class="icon-btn" title="List view" aria-label="List view">
+                <svg class="icon" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+              </button>
+            </div>
+            <button id="btnRefresh" class="icon-btn" title="Refresh" aria-label="Refresh">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Selection bar -->
+        <div id="selectionBar" class="selection-bar hidden">
+          <span id="selectionCount" class="selection-count">0 selected</span>
+          <button id="selDownload" class="btn btn-sm btn-ghost">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M12 4v11m0 0 4-4m-4 4-4-4M4 20h16"/></svg>
+            Download
+          </button>
+          <button id="selCopy" class="btn btn-sm btn-ghost">
+            <svg class="icon" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+            Copy
+          </button>
+          <button id="selDelete" class="btn btn-sm btn-danger">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2m3 0-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+            Delete
+          </button>
+          <button id="selClear" class="btn btn-sm btn-ghost">Cancel</button>
+        </div>
+
+        <!-- Content -->
+        <div id="content" class="content" tabindex="0"></div>
+
+        <!-- Empty state -->
+        <div id="emptyState" class="empty-state hidden">
+          <svg viewBox="0 0 96 96" class="empty-icon"><path d="M30 20h20l8 8h18a6 6 0 0 1 6 6v40a6 6 0 0 1-6 6H30a6 6 0 0 1-6-6V26a6 6 0 0 1 6-6Z"/></svg>
+          <h3>This folder is empty</h3>
+          <p>Drop files here, or use <strong>New</strong> / <strong>Upload</strong> to add content.</p>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- ===== Drop overlay ===== -->
+  <div id="dropOverlay" class="drop-overlay hidden">
+    <div class="drop-inner">
+      <svg viewBox="0 0 48 48" class="drop-icon"><path d="M24 32V12m0 0 8 8m-8-8-8 8M8 38h32"/></svg>
+      <div class="drop-title">Drop to upload</div>
+      <div class="drop-sub">Release to upload your files to <span id="dropTarget"></span></div>
+    </div>
+  </div>
+
+  <!-- ===== Context menu ===== -->
+  <div id="contextMenu" class="context-menu hidden"></div>
+
+  <!-- ===== Modal ===== -->
+  <div id="modalOverlay" class="modal-overlay hidden">
+    <div id="modal" class="modal" role="dialog" aria-modal="true"></div>
+  </div>
+
+  <!-- ===== Toasts ===== -->
+  <div id="toasts" class="toasts"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

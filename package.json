@@ -1,0 +1,16 @@
+{
+  "name": "dexx-file-manager",
+  "version": "1.0.0",
+  "description": "Dexx File Manager — a modern, self-hosted web file manager with zero runtime dependencies.",
+  "author": "Dexx Developer",
+  "license": "MIT",
+  "private": true,
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
