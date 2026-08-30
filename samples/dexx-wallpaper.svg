@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1920" y2="1080" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1b1035"/>
+      <stop offset="0.5" stop-color="#2a1a5e"/>
+      <stop offset="1" stop-color="#0d2b3a"/>
+    </linearGradient>
+    <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7C3AED"/>
+      <stop offset="0.55" stop-color="#6366F1"/>
+      <stop offset="1" stop-color="#22D3EE"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="0.2" cy="0.25" r="0.7">
+      <stop offset="0" stop-color="#7C3AED" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#7C3AED" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="0.85" cy="0.8" r="0.8">
+      <stop offset="0" stop-color="#22D3EE" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#22D3EE" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+  <rect width="1920" height="1080" fill="url(#glow1)"/>
+  <rect width="1920" height="1080" fill="url(#glow2)"/>
+  <g transform="translate(960 470)">
+    <path d="M0 -150 L128 75 L0 300 L-128 75 Z" fill="url(#lg)" opacity="0.95"/>
+    <path d="M0 -92 L78 46 L0 184 L-78 46 Z" fill="rgba(255,255,255,0.14)"/>
+    <text x="0" y="60" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="150" fill="#ffffff">D</text>
+  </g>
+  <text x="960" y="760" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="88" fill="#eef0f7">Dexx File Manager</text>
+  <text x="960" y="830" text-anchor="middle" font-family="Arial, sans-serif" font-size="40" fill="#9aa3bb">Your files, beautifully managed</text>
+</svg>
